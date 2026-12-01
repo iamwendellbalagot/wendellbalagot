@@ -1,0 +1,56 @@
+---
+import Icon from './Icon.astro';
+import { identity, type projects } from '../data/site';
+
+interface Props {
+  project: (typeof projects)[number];
+  index: number;
+  showVisual?: boolean;
+}
+
+const { project, index, showVisual = true } = Astro.props;
+const number = String(index + 1).padStart(2, '0');
+const repoUrl = `${identity.github}/${project.slug}`;
+---
+
+<article class="project-card">
+  {
+    showVisual && (
+      <div class="project-blueprint" aria-hidden="true">
+        <div class="project-blueprint-meta">
+          <span>{number} / SCHEMATIC</span>
+          <span>{project.tag}</span>
+        </div>
+        <svg viewBox="0 0 360 170" role="presentation">
+          <path
+            class="diagram-grid"
+            d="M0 42h360M0 84h360M0 126h360M90 0v170M180 0v170M270 0v170"
+          />
+          <path class="diagram-path" d={project.drawing} />
+        </svg>
+      </div>
+    )
+  }
+  <div class="project-body">
+    <div class="project-head">
+      <div>
+        <span class="project-category">{project.category}</span>
+        <h3>{project.name}</h3>
+      </div>
+      <a
+        href={repoUrl}
+        class="project-ext"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`View ${project.name} repository on GitHub`}
+      >
+        <Icon name="arrow" />
+      </a>
+    </div>
+    <p class="project-desc">{project.description}</p>
+    <div class="project-focus">
+      <span>Focus</span>
+      <strong>{project.focus}</strong>
+    </div>
+  </div>
+</article>

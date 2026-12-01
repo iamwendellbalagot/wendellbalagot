@@ -1,0 +1,25 @@
+---
+import { experience } from '../data/site';
+---
+
+<div class="timeline">
+  {
+    experience.map((job) => (
+      <article class="timeline-item">
+        <div class="timeline-date">
+          {job.current && <span class="status-dot" aria-hidden="true" />}
+          <span>{job.dates}</span>
+        </div>
+        <div class="timeline-body">
+          <div class="timeline-title">
+            <h2>{job.company}</h2>
+            <span class="timeline-domain">{job.domain}</span>
+          </div>
+          <h3>{job.role}</h3>
+          {job.note && <p class="employer-note">{job.note}</p>}
+          <p>{job.description}</p>
+        </div>
+      </article>
+    ))
+  }
+</div>

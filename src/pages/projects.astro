@@ -1,0 +1,41 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Icon from '../components/Icon.astro';
+import { projects, identity } from '../data/site';
+---
+
+<SiteLayout
+  page="projects"
+  description="Independent software projects by Wendell Balagot: Rook, Laplace, PLYTH, and RastJS. Explorations in agents, developer tools, and rendering."
+>
+  <PageIntro
+    eyebrow="02 / PROJECTS"
+    title="Software I’m"
+    secondary="working on."
+    description="Independent explorations in coding agents, human–agent developer tools, mathematical decision engines, and interruptible UI rendering."
+  />
+
+  <div class="section-rule">
+    <span>Projects &amp; Technical Focus</span>
+    <span>01 — 04</span>
+  </div>
+
+  <div class="projects-grid">
+    {projects.map((project, index) => <ProjectCard project={project} index={index} />)}
+  </div>
+
+  <div class="page-end">
+    <p>Always something on the workbench.</p>
+    <a
+      class="text-link"
+      href={identity.github}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span>More on GitHub</span>
+      <Icon name="arrow" />
+    </a>
+  </div>
+</SiteLayout>

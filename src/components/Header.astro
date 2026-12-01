@@ -1,0 +1,165 @@
+---
+import Icon from './Icon.astro';
+import { identity, navigation, type PageSlug } from '../data/site';
+
+interface Props {
+  current: PageSlug;
+}
+
+const { current } = Astro.props;
+---
+
+<header class="mobile-bar">
+  <a href="/" class="mobile-brand" aria-label="Wendell Balagot, home">
+    <span class="sidebar-brand-mark" aria-hidden="true">WB</span>
+    <span class="mobile-brand-text">Wendell Balagot</span>
+  </a>
+  <div class="mobile-actions">
+    <button
+      type="button"
+      class="icon-btn"
+      data-theme-toggle
+      aria-label="Switch color theme"
+      title="Switch color theme"
+    >
+      <Icon name="sun" class="icon-sun" />
+      <Icon name="moon" class="icon-moon" />
+    </button>
+    <button
+      type="button"
+      class="mobile-contact-btn"
+      popovertarget="contact-popover"
+    >
+      Contact
+    </button>
+    <button
+      type="button"
+      class="icon-btn"
+      data-mobile-menu-open
+      aria-label="Open navigation menu"
+      aria-controls="site-sidebar"
+      aria-expanded="false"
+    >
+      <Icon name="menu" />
+    </button>
+  </div>
+</header>
+
+<div class="scrim" data-mobile-scrim hidden></div>
+
+<button
+  type="button"
+  class="icon-btn sidebar-expand"
+  data-sidebar-expand
+  aria-label="Expand sidebar"
+  title="Expand sidebar"
+>
+  <Icon name="sidebar" />
+</button>
+
+<aside id="site-sidebar" class="sidebar" aria-label="Site navigation">
+  <div class="sidebar-panel">
+    <div class="sidebar-top">
+      <a href="/" class="sidebar-brand" aria-label="Wendell Balagot, home">
+        <span class="sidebar-brand-mark" aria-hidden="true">WB</span>
+        <span class="sidebar-brand-name">Wendell Balagot</span>
+      </a>
+      <button
+        type="button"
+        class="icon-btn sidebar-collapse"
+        data-sidebar-collapse
+        aria-label="Collapse sidebar"
+        title="Collapse sidebar"
+      >
+        <Icon name="sidebar" />
+      </button>
+      <button
+        type="button"
+        class="icon-btn sidebar-close"
+        data-mobile-menu-close
+        aria-label="Close navigation menu"
+      >
+        <Icon name="close" />
+      </button>
+    </div>
+
+    <button type="button" class="sidebar-cta" popovertarget="contact-popover">
+      <Icon name="mail" />
+      <span class="sidebar-cta-label">Contact</span>
+      <span class="sidebar-cta-dot" aria-hidden="true"></span>
+    </button>
+
+    <nav class="nav" aria-label="Main navigation">
+      <div class="nav-group">
+        <span class="nav-group-label">Navigation</span>
+        {
+          navigation.map((item) => (
+            <a
+              href={item.href}
+              class="nav-link"
+              aria-current={current === item.slug ? 'page' : undefined}
+            >
+              <Icon name={item.icon} />
+              <span class="nav-label">{item.label}</span>
+              <span class="nav-count">{item.index}</span>
+            </a>
+          ))
+        }
+      </div>
+
+      <div class="nav-group">
+        <span class="nav-group-label">Elsewhere</span>
+        <a
+          href={identity.github}
+          class="nav-link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icon name="github" />
+          <span class="nav-label">GitHub</span>
+          <Icon name="arrow" class="nav-ext" />
+        </a>
+        <a
+          href={identity.linkedin}
+          class="nav-link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icon name="linkedin" />
+          <span class="nav-label">LinkedIn</span>
+          <Icon name="arrow" class="nav-ext" />
+        </a>
+        <a
+          href="/2025_CV.pdf"
+          class="nav-link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icon name="file" />
+          <span class="nav-label">Résumé</span>
+          <span class="nav-count">PDF</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="sidebar-foot-meta">
+        <span class="sidebar-foot-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Taiwan · <time data-taiwan-time>UTC+8</time></span>
+        </span>
+        <span class="sidebar-foot-role">Systems &amp; Applied AI</span>
+      </div>
+      <button
+        type="button"
+        class="foot-btn"
+        data-theme-toggle
+        aria-label="Switch color theme"
+        title="Switch color theme"
+      >
+        <Icon name="sun" class="icon-sun" />
+        <Icon name="moon" class="icon-moon" />
+      </button>
+    </div>
+  </div>
+</aside>

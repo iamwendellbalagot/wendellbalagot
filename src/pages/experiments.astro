@@ -1,0 +1,128 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Icon from '../components/Icon.astro';
+import { archiveArtifacts, experiments, identity } from '../data/site';
+---
+
+<SiteLayout
+  page="experiments"
+  description="Wendell Balagot’s explorations in computer vision, signal processing, machine learning, and sensor-driven engineering."
+>
+  <PageIntro
+    eyebrow="03 / EXPERIMENTS"
+    title="Follow the"
+    secondary="question."
+    description="Experiments in computer vision, machine learning, and signal processing, published on Kaggle."
+  />
+
+  <div class="kaggle-proof">
+    <div class="kaggle-proof-cell">
+      <strong>40,000+</strong>
+      <span>Combined views across three Kaggle notebooks</span>
+    </div>
+    <div class="kaggle-proof-cell">
+      <strong>2022 Paper</strong>
+      <span>Fire detection notebook cited in published research</span>
+    </div>
+    <a
+      class="text-link kaggle-proof-link"
+      href={identity.kaggle}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span>Kaggle</span>
+      <Icon name="arrow" />
+    </a>
+  </div>
+
+  <div class="section-rule">
+    <span>Selected Areas of Study</span>
+    <span>Research &amp; Exploration</span>
+  </div>
+
+  <div class="experiment-list">
+    {
+      experiments.map((experiment, index) => (
+        <article class:list={['experiment', { 'is-cited': Boolean(experiment.badge) }]}>
+          <div class="experiment-art" aria-hidden="true">
+            <svg viewBox="0 0 120 90">
+              <path class="guide" d="M10 45h100M60 5v80M20 12h80v66H20z" />
+              <path class="drawing" d={experiment.drawing} />
+            </svg>
+          </div>
+          <div>
+            <div class="experiment-eyebrow">
+              <span class="index">EXP / {String(index + 1).padStart(2, '0')}</span>
+              {experiment.badge && (
+                <span class="experiment-badge">
+                  <span class="badge-dot" aria-hidden="true" />
+                  {experiment.badge.toUpperCase()}
+                </span>
+              )}
+            </div>
+            <h2>{experiment.title}</h2>
+            <p>{experiment.description}</p>
+            <div class="experiment-tags">
+              <span class="experiment-tag">{experiment.category.toUpperCase()}</span>
+            </div>
+          </div>
+          <a
+            href={experiment.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="icon-link"
+            aria-label={`Explore ${experiment.category.toLowerCase()} work on Kaggle`}
+          >
+            <Icon name="arrow" />
+          </a>
+        </article>
+      ))
+    }
+  </div>
+
+  <section class="archive-dossier" aria-labelledby="archive-heading">
+    <div class="dossier-bar">
+      <div class="dossier-id">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>ARCHIVE // SILICON → MODEL</span>
+      </div>
+      <div class="dossier-links">
+        <a href={identity.github} target="_blank" rel="noopener noreferrer">
+          GH/@iamwendellbalagot <Icon name="arrow" />
+        </a>
+        <a href={identity.kaggle} target="_blank" rel="noopener noreferrer">
+          KG/@delllectron <Icon name="arrow" />
+        </a>
+      </div>
+    </div>
+
+    <div class="dossier-intro">
+      <h2 id="archive-heading">Before cloud scale: transducers, surge waves, and raw pixels.</h2>
+      <p>Physical instrumentation and early neural models still running in public repositories.</p>
+    </div>
+
+    <div class="dossier-rows">
+      {
+        archiveArtifacts.map((item) => (
+          <a
+            class="dossier-row"
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="dossier-code">{item.code}</span>
+            <div class="dossier-main">
+              <div class="dossier-name-row">
+                <strong>{item.name}</strong>
+                <span class="dossier-stack">{item.stack}</span>
+              </div>
+              <p>{item.summary}</p>
+            </div>
+            <Icon name="arrow" class="dossier-arrow" />
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</SiteLayout>

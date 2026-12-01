@@ -1,0 +1,202 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import ContactPopover from '../components/ContactPopover.astro';
+import AmbientConsole from '../components/AmbientConsole.astro';
+import Icon from '../components/Icon.astro';
+import { identity, navigation, type PageSlug } from '../data/site';
+
+interface Props {
+  page: PageSlug;
+  description?: string;
+}
+
+const {
+  page,
+  description = 'Wendell Balagot. Senior software engineer in Taiwan, working across distributed systems, cloud infrastructure, and AI integration in cybersecurity.',
+} = Astro.props;
+
+const current = navigation.find((item) => item.slug === page)!;
+const title = page === 'home' ? 'Wendell Balagot · Software Engineer' : `Wendell Balagot — ${current.label}`;
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('js');
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          root.classList.add('reduced-motion');
+        }
+        try {
+          var savedTheme = localStorage.getItem('theme');
+          var theme = savedTheme === 'dark' ? 'dark' : 'light';
+          root.setAttribute('data-theme', theme);
+          if (localStorage.getItem('sidebar-collapsed') === '1') {
+            root.classList.add('sidebar-collapsed');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#faf9f7" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <title>{title}</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400..700;1,400..700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body data-page={page}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="shell">
+      <Header current={page} />
+      <div class="workspace">
+        <AmbientConsole />
+        <main id="main" class="column" tabindex="-1">
+          <slot />
+          <footer class="site-footer">
+            <div class="footer-top">
+              <a class="footer-name" href="/">Wendell Balagot</a>
+              <span class="footer-meta">Taiwan · © {new Date().getFullYear()}</span>
+            </div>
+            <div class="footer-links">
+              <a href={identity.github} target="_blank" rel="noopener noreferrer">
+                GitHub <Icon name="arrow" />
+              </a>
+              <a href={identity.linkedin} target="_blank" rel="noopener noreferrer">
+                LinkedIn <Icon name="arrow" />
+              </a>
+              <a href={identity.kaggle} target="_blank" rel="noopener noreferrer">
+                Kaggle <Icon name="arrow" />
+              </a>
+              <a href={`mailto:${identity.email}`}>
+                Email <Icon name="arrow" />
+              </a>
+              <a href="/2025_CV.pdf" download>
+                Résumé <Icon name="arrow" />
+              </a>
+            </div>
+          </footer>
+        </main>
+      </div>
+    </div>
+
+    <ContactPopover />
+
+    <script>
+      const root = document.documentElement;
+      const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+      const applyTheme = (theme: 'light' | 'dark') => {
+        root.setAttribute('data-theme', theme);
+        if (themeColorMeta) {
+          themeColorMeta.setAttribute('content', theme === 'dark' ? '#0d0e11' : '#faf9f7');
+        }
+        try {
+          localStorage.setItem('theme', theme);
+        } catch {}
+      };
+
+      applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+
+      document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          applyTheme(next);
+        });
+      });
+
+      const collapseBtn = document.querySelector('[data-sidebar-collapse]');
+      const expandBtn = document.querySelector('[data-sidebar-expand]');
+
+      collapseBtn?.addEventListener('click', () => {
+        root.classList.add('sidebar-collapsed');
+        try {
+          localStorage.setItem('sidebar-collapsed', '1');
+        } catch {}
+      });
+
+      expandBtn?.addEventListener('click', () => {
+        root.classList.remove('sidebar-collapsed');
+        try {
+          localStorage.setItem('sidebar-collapsed', '0');
+        } catch {}
+      });
+
+      const sidebar = document.getElementById('site-sidebar');
+      const scrim = document.querySelector<HTMLElement>('[data-mobile-scrim]');
+      const openMenuBtn = document.querySelector<HTMLButtonElement>('[data-mobile-menu-open]');
+      const closeMenuBtn = document.querySelector<HTMLButtonElement>('[data-mobile-menu-close]');
+
+      const setMobileMenu = (open: boolean, restoreFocus = false) => {
+        sidebar?.classList.toggle('is-open', open);
+        if (scrim) scrim.hidden = !open;
+        openMenuBtn?.setAttribute('aria-expanded', String(open));
+        document.body.classList.toggle('menu-open', open);
+        if (open) {
+          closeMenuBtn?.focus({ preventScroll: true });
+        } else if (restoreFocus) {
+          openMenuBtn?.focus({ preventScroll: true });
+        }
+      };
+
+      openMenuBtn?.addEventListener('click', () => setMobileMenu(true));
+      closeMenuBtn?.addEventListener('click', () => setMobileMenu(false, true));
+      scrim?.addEventListener('click', () => setMobileMenu(false, true));
+      sidebar?.querySelectorAll('a, [popovertarget]').forEach((el) => {
+        el.addEventListener('click', () => {
+          if (sidebar.classList.contains('is-open')) {
+            setMobileMenu(false);
+          }
+        });
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && sidebar?.classList.contains('is-open')) {
+          setMobileMenu(false, true);
+        }
+      });
+
+      const updateTaiwanClock = () => {
+        const el = document.querySelector('[data-taiwan-time]');
+        if (!el) return;
+        const formatted = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Asia/Taipei',
+          hour: 'numeric',
+          minute: '2-digit',
+          hour12: true,
+        }).format(new Date());
+        el.textContent = formatted;
+      };
+      updateTaiwanClock();
+      window.setInterval(updateTaiwanClock, 30000);
+
+      document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const email = btn.dataset.copyEmail;
+          if (!email) return;
+          try {
+            await navigator.clipboard.writeText(email);
+            btn.classList.add('is-copied');
+            const label = btn.querySelector('[data-copy-label]');
+            if (label) label.textContent = 'Copied';
+            window.setTimeout(() => {
+              btn.classList.remove('is-copied');
+              if (label) label.textContent = 'Copy';
+            }, 1800);
+          } catch {}
+        });
+      });
+    </script>
+  </body>
+</html>

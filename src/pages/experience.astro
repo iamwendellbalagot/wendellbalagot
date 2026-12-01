@@ -1,0 +1,62 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Timeline from '../components/Timeline.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<SiteLayout
+  page="experience"
+  description="Work timeline and career history of Wendell Balagot across cybersecurity R&D at TrendAI, Samsung Research, QuadX (GoGo Xpress), and independent embedded software engineering."
+>
+  <PageIntro
+    eyebrow="04 / EXPERIENCE"
+    title="Where I’ve"
+    secondary="shipped."
+    description="Over seven years across threat detection research, AI prototypes, logistics infrastructure, and sensor-driven hardware systems."
+  />
+
+  <div class="exp-summary">
+    <div class="exp-summary-cell">
+      <strong>7+ yrs</strong>
+      <span>Production &amp; R&amp;D systems</span>
+    </div>
+    <div class="exp-summary-cell">
+      <strong>4 teams</strong>
+      <span>TrendAI, Samsung Research, QuadX, Freelance</span>
+    </div>
+    <div class="exp-summary-cell">
+      <strong>7 countries</strong>
+      <span>Taiwan, Korea, US, Russia, Ukraine, India, Philippines</span>
+    </div>
+  </div>
+
+  <div class="section-rule">
+    <span>Roles &amp; Scope</span>
+    <span>2018 — Present</span>
+  </div>
+
+  <Timeline />
+
+  <section class="education-card" aria-label="Education">
+    <span class="eyebrow">EDUCATION</span>
+    <div>
+      <strong>BS Electronics Engineering</strong>
+      <span>Tarlac State University · 2014–2019</span>
+    </div>
+  </section>
+
+  <div class="page-end">
+    <p>Looking for a concise one-page overview or want to connect?</p>
+    <div class="exp-end-actions">
+      <a class="text-link" href="/2025_CV.pdf" target="_blank" rel="noopener noreferrer">
+        <span>Résumé (PDF)</span>
+        <Icon name="arrow" />
+      </a>
+      <button type="button" class="text-link" popovertarget="contact-popover">
+        <span>Contact</span>
+        <Icon name="arrow" />
+      </button>
+    </div>
+  </div>
+</SiteLayout>

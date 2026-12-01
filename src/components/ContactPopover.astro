@@ -1,0 +1,94 @@
+---
+import Icon from './Icon.astro';
+import { identity } from '../data/site';
+---
+
+<div
+  id="contact-popover"
+  popover="auto"
+  class="contact-popover"
+  role="dialog"
+  aria-labelledby="contact-popover-title"
+>
+  <div class="contact-panel">
+    <div class="contact-head">
+      <div>
+        <span class="eyebrow">DIRECT CONTACT · {identity.location.toUpperCase()}</span>
+        <h2 id="contact-popover-title" class="contact-title">
+          Get in <em>touch</em>.
+        </h2>
+      </div>
+      <button
+        type="button"
+        class="icon-btn contact-close"
+        popovertarget="contact-popover"
+        popovertargetaction="hide"
+        aria-label="Close contact dialog"
+      >
+        <Icon name="close" />
+      </button>
+    </div>
+
+    <div class="contact-copy-box">
+      <span class="contact-copy-email">{identity.email}</span>
+      <button
+        type="button"
+        class="copy-btn"
+        data-copy-email={identity.email}
+        aria-label="Copy email address"
+      >
+        <Icon name="copy" class="copy-icon-default" />
+        <Icon name="check" class="copy-icon-done" />
+        <span data-copy-label>Copy</span>
+      </button>
+    </div>
+
+    <div class="contact-rows">
+      <a href={`mailto:${identity.email}`} class="contact-row">
+        <span class="contact-row-tile"><Icon name="mail" /></span>
+        <span class="contact-row-body">
+          <span class="contact-row-title">Send an email</span>
+          <span class="contact-row-sub">Direct inquiry or engineering chat</span>
+        </span>
+        <Icon name="arrow" class="contact-row-arrow" />
+      </a>
+
+      <a
+        href={identity.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="contact-row"
+      >
+        <span class="contact-row-tile"><Icon name="linkedin" /></span>
+        <span class="contact-row-body">
+          <span class="contact-row-title">LinkedIn</span>
+          <span class="contact-row-sub">/in/iamwendellbalagot</span>
+        </span>
+        <Icon name="arrow" class="contact-row-arrow" />
+      </a>
+
+      <a
+        href={identity.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="contact-row"
+      >
+        <span class="contact-row-tile"><Icon name="github" /></span>
+        <span class="contact-row-body">
+          <span class="contact-row-title">GitHub</span>
+          <span class="contact-row-sub">@iamwendellbalagot</span>
+        </span>
+        <Icon name="arrow" class="contact-row-arrow" />
+      </a>
+
+      <a href="/2025_CV.pdf" download class="contact-row">
+        <span class="contact-row-tile"><Icon name="file" /></span>
+        <span class="contact-row-body">
+          <span class="contact-row-title">Download Résumé</span>
+          <span class="contact-row-sub">PDF · 2025 Curriculum Vitae</span>
+        </span>
+        <Icon name="arrow" class="contact-row-arrow" />
+      </a>
+    </div>
+  </div>
+</div>

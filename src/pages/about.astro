@@ -1,0 +1,95 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import AdventureCarousel from '../components/AdventureCarousel.astro';
+import Icon from '../components/Icon.astro';
+import { identity } from '../data/site';
+---
+
+<SiteLayout
+  page="about"
+  description="Wendell Balagot — electronics engineering background, systems curiosity, and adventures outside the terminal."
+>
+  <PageIntro
+    eyebrow="05 / ABOUT"
+    title="Beyond the"
+    secondary="terminal."
+    description="Electronics roots, systems curiosity, and field notes from life away from the keyboard."
+  />
+
+  <section class="about-dossier" aria-label="Profile overview">
+    <div class="about-dossier-media">
+      <div class="portrait-stage">
+        <div class="portrait-halo" aria-hidden="true"></div>
+        <img
+          src="/assets/portrait.png"
+          alt="Wendell Balagot"
+          width="911"
+          height="1077"
+          loading="lazy"
+        />
+      </div>
+      <div class="about-media-meta">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>TAIWAN · UTC+8</span>
+      </div>
+    </div>
+
+    <div class="about-dossier-copy">
+      <span class="eyebrow">BACKGROUND &amp; MINDSET</span>
+      <h2>Hardware instinct, software craft.</h2>
+      <p>
+        I started in electronics engineering — wiring sensors, debugging waveforms, and measuring physical systems long before moving into cloud infrastructure and cybersecurity research. That habit of opening the box to understand how things actually work never left.
+      </p>
+      <p>
+        Based in Taiwan now, I spend my week building distributed systems and AI tooling alongside threat researchers, and my weekends exploring mountains, coastlines, quiet late-night streets, and independent side projects.
+      </p>
+      <div class="about-dossier-actions">
+        <a class="text-link" href="/experience/">
+          <span>Work timeline</span>
+          <Icon name="arrow" />
+        </a>
+        <a class="text-link" href="/projects/">
+          <span>Selected systems</span>
+          <Icon name="arrow" />
+        </a>
+        <a class="text-link" href={`mailto:${identity.email}`}>
+          <span>Email</span>
+          <Icon name="arrow" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block" aria-labelledby="adventures-heading">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">OFF THE CLOCK</span>
+        <h2 id="adventures-heading" class="section-title">
+          Adventure <em>field roll</em>
+        </h2>
+      </div>
+      <span class="about-roll-hint">Swipe / Step</span>
+    </div>
+
+    <AdventureCarousel />
+  </section>
+
+  <section class="about-facts" aria-label="Personal notes">
+    <div class="about-fact">
+      <span class="eyebrow">ORIGIN</span>
+      <strong>BS Electronics Engineering</strong>
+      <p>Signals, embedded instrumentation, and physical-world debugging before distributed software.</p>
+    </div>
+    <div class="about-fact">
+      <span class="eyebrow">BASE</span>
+      <strong>Taiwan</strong>
+      <p>Cybersecurity R&amp;D during the week; island trains, trails, and coastlines on days off.</p>
+    </div>
+    <div class="about-fact">
+      <span class="eyebrow">FOCUS</span>
+      <strong>Systems &amp; Craft</strong>
+      <p>Clean tools, visual clarity, and learning deeply by building from first principles.</p>
+    </div>
+  </section>
+</SiteLayout>
