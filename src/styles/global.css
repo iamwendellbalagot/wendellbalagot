@@ -3722,9 +3722,17 @@ main:focus {
   }
 
   .hero-headline {
-    font-size: clamp(1.25rem, 1rem + 1.5vw, 1.4375rem);
-    line-height: 1.28;
-    letter-spacing: -0.025em;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    text-wrap: wrap;
+  }
+
+  .hero-headline em {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--ink-2);
   }
 
   .hero-provenance {
