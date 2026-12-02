@@ -44,7 +44,7 @@ const personSchema = {
 ---
 
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <script is:inline>
@@ -56,7 +56,7 @@ const personSchema = {
         }
         try {
           var savedTheme = localStorage.getItem('theme');
-          var theme = savedTheme === 'dark' ? 'dark' : 'light';
+          var theme = savedTheme === 'light' ? 'light' : 'dark';
           root.setAttribute('data-theme', theme);
           if (localStorage.getItem('sidebar-collapsed') === '1') {
             root.classList.add('sidebar-collapsed');
@@ -65,8 +65,8 @@ const personSchema = {
       })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#faf9f7" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0d0e11" />
+    <meta name="color-scheme" content="dark light" />
     <meta name="author" content={identity.fullName} />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="description" content={description} />
@@ -146,7 +146,7 @@ const personSchema = {
         } catch {}
       };
 
-      applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+      applyTheme(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
 
       document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
         btn.addEventListener('click', () => {
