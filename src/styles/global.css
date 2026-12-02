@@ -24,7 +24,6 @@
   --grain: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 1'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.035'/></svg>");
   --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   --sans: var(--mono);
-  --sans-readable: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --serif: var(--mono);
   --sidebar-w: 268px;
   --col: 720px;
@@ -3479,10 +3478,9 @@ main:focus {
     align-items: center;
     gap: 10px;
     min-height: 44px;
-    font-family: var(--sans-readable);
     font-size: 0.9375rem;
     font-weight: 600;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
     min-width: 0;
   }
 
@@ -3520,7 +3518,6 @@ main:focus {
     border-radius: 999px;
     background: var(--ink);
     color: var(--bg);
-    font-family: var(--sans-readable);
     font-size: 0.8125rem;
     font-weight: 600;
   }
@@ -3615,12 +3612,12 @@ main:focus {
     gap: 14px;
   }
 
-  /* Unified 5-tier mobile typography:
-     1) Display: clamp(1.625rem, 1.25rem + 1.8vw, 1.875rem) (26–30px)
-     2) Title:   1.125rem (18px)
-     3) Body:    0.9375rem (15px) in Inter (--sans-readable)
+  /* Unified 5-tier mobile JetBrains Mono typography:
+     1) Display: clamp(1.375rem, 1.05rem + 1.8vw, 1.625rem) (22–26px)
+     2) Title:   1.0625rem (17px)
+     3) Body:    0.875rem (14px)
      4) Meta:    0.8125rem (13px)
-     5) Label:   0.75rem (12px) in Mono (--mono)
+     5) Label:   0.75rem (12px)
   */
 
   .eyebrow,
@@ -3637,14 +3634,12 @@ main:focus {
   }
 
   .section-title {
-    font-family: var(--sans-readable);
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
     line-height: 1.3;
     letter-spacing: -0.02em;
   }
 
   .text-link {
-    font-family: var(--sans-readable);
     font-size: 0.8125rem;
     line-height: 1.45;
     min-height: 44px;
@@ -3658,27 +3653,23 @@ main:focus {
   }
 
   .page-intro h1 {
-    font-family: var(--sans-readable);
-    font-size: clamp(1.625rem, 1.25rem + 1.8vw, 1.875rem);
-    line-height: 1.15;
+    font-size: clamp(1.375rem, 1.05rem + 1.8vw, 1.625rem);
+    line-height: 1.22;
     letter-spacing: -0.025em;
   }
 
   .page-intro-desc {
-    font-family: var(--sans-readable);
-    font-size: 0.9375rem;
-    line-height: 1.6;
-    letter-spacing: -0.005em;
+    font-size: 0.875rem;
+    line-height: 1.65;
     color: var(--ink-2);
   }
 
-  /* Compact Paired Mobile Hero */
+  /* Single-Axis Mobile Hero: prominent portrait + aligned identity + full-width CTA grid */
   .hero-monograph {
     display: grid;
-    grid-template-columns: 72px minmax(0, 1fr);
-    column-gap: 14px;
-    row-gap: 16px;
-    align-items: center;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    align-items: start;
   }
 
   .ambient-console {
@@ -3688,12 +3679,12 @@ main:focus {
   .hero-portrait {
     grid-column: 1;
     grid-row: 1;
-    width: 72px;
+    width: 144px;
   }
 
   .hero-portrait .portrait-stage {
-    aspect-ratio: 1 / 1.1;
-    border-radius: 14px;
+    aspect-ratio: 1 / 1.12;
+    border-radius: 18px;
   }
 
   .hero-content {
@@ -3701,64 +3692,63 @@ main:focus {
   }
 
   .hero-identity {
-    grid-column: 2;
-    grid-row: 1;
+    grid-column: 1;
+    grid-row: 2;
     gap: 4px;
   }
 
   .hero-person-name {
-    font-family: var(--sans-readable);
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
     line-height: 1.3;
     letter-spacing: -0.02em;
   }
 
   .hero-person-meta {
-    font-family: var(--sans-readable);
     font-size: 0.8125rem;
     line-height: 1.45;
   }
 
   .hero-copy {
-    grid-column: 1 / -1;
-    grid-row: 2;
+    grid-column: 1;
+    grid-row: 3;
     gap: 12px;
   }
 
   .hero-headline {
-    font-family: var(--sans-readable);
-    font-size: clamp(1.625rem, 1.25rem + 1.8vw, 1.875rem);
-    line-height: 1.18;
+    font-size: clamp(1.375rem, 1.05rem + 1.8vw, 1.625rem);
+    line-height: 1.24;
     letter-spacing: -0.025em;
   }
 
   .hero-provenance {
-    font-family: var(--sans-readable);
-    font-size: 0.9375rem;
-    line-height: 1.6;
-    letter-spacing: -0.005em;
+    font-size: 0.875rem;
+    line-height: 1.65;
     color: var(--ink-2);
   }
 
   .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
     margin-top: 4px;
+    width: 100%;
+  }
+
+  .hero-actions .btn-primary {
+    grid-column: 1 / -1;
   }
 
   .hero-actions .btn-primary,
   .hero-actions .btn-secondary {
     position: relative;
+    justify-content: center;
     min-height: 44px;
     height: auto;
     padding: 10px 14px;
-    font-family: var(--sans-readable);
     font-size: 0.8125rem;
     font-weight: 500;
     gap: 6px;
-    flex: 0 0 auto;
+    width: 100%;
   }
 
   .section-header {
@@ -3808,7 +3798,6 @@ main:focus {
     grid-column: 1 / -1;
     grid-row: 2;
     min-height: 0;
-    font-family: var(--sans-readable);
     font-size: 0.8125rem;
     line-height: 1.45;
   }
@@ -3822,7 +3811,6 @@ main:focus {
   }
 
   .ledger-foot-value {
-    font-family: var(--sans-readable);
     font-size: 0.8125rem;
     line-height: 1.5;
   }
@@ -3850,16 +3838,14 @@ main:focus {
   }
 
   .system-title-line h3 {
-    font-family: var(--sans-readable);
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
     line-height: 1.3;
     letter-spacing: -0.015em;
   }
 
   .system-main p {
-    font-family: var(--sans-readable);
-    font-size: 0.9375rem;
-    line-height: 1.55;
+    font-size: 0.875rem;
+    line-height: 1.6;
     margin-top: 6px;
     color: var(--ink-2);
   }
@@ -3907,8 +3893,7 @@ main:focus {
   .proof-value {
     grid-column: 1;
     grid-row: 1;
-    font-family: var(--sans-readable);
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
     line-height: 1.3;
   }
 
@@ -3916,7 +3901,6 @@ main:focus {
     grid-column: 1;
     grid-row: 2;
     text-align: left;
-    font-family: var(--sans-readable);
     font-size: 0.8125rem;
     line-height: 1.45;
   }
@@ -3943,8 +3927,7 @@ main:focus {
   }
 
   .project-head h3 {
-    font-family: var(--sans-readable);
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
     line-height: 1.3;
   }
 
@@ -3954,9 +3937,8 @@ main:focus {
   }
 
   .project-desc {
-    font-family: var(--sans-readable);
-    font-size: 0.9375rem;
-    line-height: 1.6;
+    font-size: 0.875rem;
+    line-height: 1.65;
     color: var(--ink-2);
   }
 
@@ -3974,7 +3956,6 @@ main:focus {
 
   .project-focus strong {
     text-align: left;
-    font-family: var(--sans-readable);
     font-size: 0.8125rem;
     font-weight: 500;
     line-height: 1.45;
@@ -3994,21 +3975,19 @@ main:focus {
   }
 
   .about-dossier-media .portrait-stage {
-    width: 76px;
+    width: 88px;
     flex-shrink: 0;
     border-radius: 12px;
   }
 
   .about-dossier-copy h2 {
-    font-family: var(--sans-readable);
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
     line-height: 1.3;
   }
 
   .about-dossier-copy p {
-    font-family: var(--sans-readable);
-    font-size: 0.9375rem;
-    line-height: 1.6;
+    font-size: 0.875rem;
+    line-height: 1.65;
     color: var(--ink-2);
   }
 
@@ -4039,8 +4018,7 @@ main:focus {
   }
 
   .roll-card-title {
-    font-family: var(--sans-readable);
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
     line-height: 1.25;
   }
 
@@ -4051,8 +4029,7 @@ main:focus {
   }
 
   .roll-meta-head strong {
-    font-family: var(--sans-readable);
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
     line-height: 1.3;
   }
 
@@ -4061,9 +4038,8 @@ main:focus {
   }
 
   .roll-meta p {
-    font-family: var(--sans-readable);
-    font-size: 0.9375rem;
-    line-height: 1.55;
+    font-size: 0.875rem;
+    line-height: 1.6;
   }
 
   .roll-thumbs {
@@ -4093,20 +4069,17 @@ main:focus {
 
   .about-fact strong,
   .exp-summary-cell strong {
-    font-family: var(--sans-readable);
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
     line-height: 1.3;
   }
 
   .about-fact p {
-    font-family: var(--sans-readable);
-    font-size: 0.9375rem;
-    line-height: 1.6;
+    font-size: 0.875rem;
+    line-height: 1.65;
     color: var(--ink-2);
   }
 
   .exp-summary-cell span {
-    font-family: var(--sans-readable);
     font-size: 0.8125rem;
     line-height: 1.45;
   }
@@ -4132,26 +4105,22 @@ main:focus {
   }
 
   .timeline-body h3 {
-    font-family: var(--sans-readable);
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
     line-height: 1.3;
   }
 
   .timeline-role {
-    font-family: var(--sans-readable);
     font-size: 0.8125rem;
     line-height: 1.45;
   }
 
   .timeline-body p {
-    font-family: var(--sans-readable);
-    font-size: 0.9375rem;
-    line-height: 1.6;
+    font-size: 0.875rem;
+    line-height: 1.65;
     color: var(--ink-2);
   }
 
   .timeline-body .employer-note {
-    font-family: var(--sans-readable);
     font-size: 0.8125rem;
     line-height: 1.5;
   }
@@ -4172,13 +4141,11 @@ main:focus {
   }
 
   .kaggle-proof-cell strong {
-    font-family: var(--sans-readable);
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
     line-height: 1.3;
   }
 
   .kaggle-proof-cell span {
-    font-family: var(--sans-readable);
     font-size: 0.8125rem;
     line-height: 1.45;
   }
@@ -4239,28 +4206,24 @@ main:focus {
 
   .experiment h2 {
     margin-top: 2px;
-    font-family: var(--sans-readable);
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
     line-height: 1.3;
   }
 
   .experiment p {
-    font-family: var(--sans-readable);
-    font-size: 0.9375rem;
-    line-height: 1.6;
+    font-size: 0.875rem;
+    line-height: 1.65;
     color: var(--ink-2);
   }
 
   .dossier-intro h2 {
-    font-family: var(--sans-readable);
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
     line-height: 1.3;
   }
 
   .dossier-intro p {
-    font-family: var(--sans-readable);
-    font-size: 0.9375rem;
-    line-height: 1.6;
+    font-size: 0.875rem;
+    line-height: 1.65;
     color: var(--ink-2);
   }
 
@@ -4276,15 +4239,13 @@ main:focus {
   }
 
   .dossier-name-row strong {
-    font-family: var(--sans-readable);
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
     line-height: 1.35;
   }
 
   .dossier-main p {
-    font-family: var(--sans-readable);
-    font-size: 0.9375rem;
-    line-height: 1.55;
+    font-size: 0.875rem;
+    line-height: 1.6;
     color: var(--ink-2);
   }
 
@@ -4304,7 +4265,6 @@ main:focus {
     min-height: 44px;
     height: auto;
     padding: 10px 16px;
-    font-family: var(--sans-readable);
     font-size: 0.8125rem;
   }
 
@@ -4317,19 +4277,16 @@ main:focus {
   }
 
   .page-end p {
-    font-family: var(--sans-readable);
-    font-size: 0.9375rem;
-    line-height: 1.6;
+    font-size: 0.875rem;
+    line-height: 1.65;
   }
 
   .education-card h3 {
-    font-family: var(--sans-readable);
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
     line-height: 1.3;
   }
 
   .education-card p {
-    font-family: var(--sans-readable);
     font-size: 0.8125rem;
     line-height: 1.45;
   }
@@ -4340,8 +4297,7 @@ main:focus {
   }
 
   .footer-name {
-    font-family: var(--sans-readable);
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
   }
 
   .footer-meta {
@@ -4355,7 +4311,6 @@ main:focus {
   }
 
   .footer-links a {
-    font-family: var(--sans-readable);
     font-size: 0.8125rem;
     min-height: 40px;
     display: inline-flex;
