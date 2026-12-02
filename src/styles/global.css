@@ -1911,15 +1911,15 @@ main:focus {
   display: flex;
   flex-direction: column;
   border-radius: var(--radius-md);
-  background: #121317;
+  background-color: var(--surface);
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(var(--blueprint-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--blueprint-grid) 1px, transparent 1px);
   background-size: 24px 24px;
-  color: #f1f2f4;
+  color: var(--ink);
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    inset 0 0 0 1px var(--line),
+    inset 0 1px 0 var(--highlight),
     var(--shadow-md);
   overflow: hidden;
 }
@@ -1931,8 +1931,8 @@ main:focus {
   flex-wrap: wrap;
   gap: 10px 16px;
   padding: 13px 18px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-  background: rgba(255, 255, 255, 0.025);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-subtle);
 }
 
 .dossier-id {
@@ -1942,12 +1942,12 @@ main:focus {
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.08em;
-  color: #c8cad1;
+  color: var(--ink-2);
 }
 
 .dossier-id .status-dot {
-  background: #4ade80;
-  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.16);
+  background: var(--status);
+  box-shadow: 0 0 0 3px var(--status-bg);
 }
 
 .dossier-links {
@@ -1962,12 +1962,12 @@ main:focus {
   align-items: center;
   gap: 5px;
   font-size: 11px;
-  color: #91949e;
+  color: var(--muted);
   transition: color 0.15s ease;
 }
 
 .dossier-links a:hover {
-  color: #ffffff;
+  color: var(--ink);
 }
 
 .dossier-links .icon {
@@ -1977,7 +1977,7 @@ main:focus {
 
 .dossier-intro {
   padding: 20px 18px 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--line);
 }
 
 .dossier-intro h2 {
@@ -1985,13 +1985,13 @@ main:focus {
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.35;
-  color: #ffffff;
+  color: var(--ink);
 }
 
 .dossier-intro p {
   margin-top: 6px;
   font-size: 12.5px;
-  color: #91949e;
+  color: var(--muted);
 }
 
 .dossier-rows {
@@ -2005,7 +2005,7 @@ main:focus {
   align-items: center;
   gap: 14px;
   padding: 14px 18px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid var(--line);
   transition: background-color 0.16s ease;
 }
 
@@ -2014,14 +2014,14 @@ main:focus {
 }
 
 .dossier-row:hover {
-  background: rgba(255, 255, 255, 0.045);
+  background: var(--surface-hover);
 }
 
 .dossier-code {
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.06em;
-  color: #7aa7ff;
+  color: var(--accent);
 }
 
 .dossier-main {
@@ -2038,14 +2038,15 @@ main:focus {
 .dossier-name-row strong {
   font-size: 13.5px;
   font-weight: 600;
-  color: #f1f2f4;
+  color: var(--ink);
 }
 
 .dossier-stack {
   padding: 2px 7px;
   border-radius: 5px;
-  background: rgba(255, 255, 255, 0.07);
-  color: #b4b7c0;
+  background: var(--surface-subtle);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink-2);
   font-size: 10.5px;
   line-height: 1.3;
 }
@@ -2054,18 +2055,18 @@ main:focus {
   margin-top: 4px;
   font-size: 12px;
   line-height: 1.55;
-  color: #91949e;
+  color: var(--muted);
 }
 
 .dossier-arrow {
   width: 14px;
   height: 14px;
-  color: #676a75;
+  color: var(--faint);
   transition: transform 0.16s ease, color 0.16s ease;
 }
 
 .dossier-row:hover .dossier-arrow {
-  color: #ffffff;
+  color: var(--ink);
   transform: translate(2px, -2px);
 }
 

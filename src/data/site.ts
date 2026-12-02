@@ -220,7 +220,7 @@ export const adventures: ReadonlyArray<AdventureSlide> = [
     tone: 'alpine',
     stamp: '3:4 · HIGHLAND',
     title: 'Mountain ridge summit',
-    caption: 'Misty green volcanic ridges and stone steps high above Taipei.',
+    caption: 'Qixing Mountain ridge trail, just outside Taipei.',
     location: 'Yangmingshan · Taiwan',
     image: '/assets/adventures/01.webp',
     motif:
@@ -234,7 +234,7 @@ export const adventures: ReadonlyArray<AdventureSlide> = [
     tone: 'alpine',
     stamp: '3:4 · RIDGE LINE',
     title: 'Highland trail descent',
-    caption: 'Narrow ridge trail winding through silvergrass toward the city skyline.',
+    caption: 'Coming down the ridge with the city skyline below.',
     location: 'Taipei Basin · Taiwan',
     image: '/assets/adventures/02.webp',
     motif:
@@ -248,7 +248,7 @@ export const adventures: ReadonlyArray<AdventureSlide> = [
     tone: 'coast',
     stamp: '3:4 · NORTHERN CAPE',
     title: 'Yehliu coastal formation',
-    caption: 'Sunlit sandstone hoodoo and coastal boardwalk along the northern cape.',
+    caption: 'North coast rock formations and sea breeze.',
     location: 'Yehliu · Taiwan',
     image: '/assets/adventures/03.webp',
     motif:
@@ -262,7 +262,7 @@ export const adventures: ReadonlyArray<AdventureSlide> = [
     tone: 'transit',
     stamp: '3:4 · CYCLING',
     title: 'Riverside YouBike ride',
-    caption: 'Clear blue-sky morning cycling along the elevated riverfront path.',
+    caption: 'Weekend YouBike loop along the riverside path.',
     location: 'Taipei · Cycling',
     image: '/assets/adventures/04.webp',
     motif:
@@ -276,7 +276,7 @@ export const adventures: ReadonlyArray<AdventureSlide> = [
     tone: 'alpine',
     stamp: '3:4 · FIRST LIGHT',
     title: 'Sea of clouds at dawn',
-    caption: 'Early morning mist settling across mountain peaks before sunrise.',
+    caption: '4 AM wake-up for the cloud layer above the peaks.',
     location: 'Alishan · Taiwan',
     image: '/assets/adventures/05.webp',
     motif:
@@ -290,7 +290,7 @@ export const adventures: ReadonlyArray<AdventureSlide> = [
     tone: 'coast',
     stamp: '3:4 · CLOUD LINE',
     title: 'Cloud-line village',
-    caption: 'Crisp blue morning light over timber stairs and low-hanging mountain clouds.',
+    caption: 'Cold mountain air and quiet timber paths in Alishan.',
     location: 'Alishan · Taiwan',
     image: '/assets/adventures/06.webp',
     motif:
@@ -304,7 +304,7 @@ export const adventures: ReadonlyArray<AdventureSlide> = [
     tone: 'transit',
     stamp: '3:4 · WOODLAND',
     title: 'Cedar forest sunbeams',
-    caption: 'Warm morning light filtering through tall cypress and mossy stone steps.',
+    caption: 'Early walk through the cedar trails.',
     location: 'Highland · Forest',
     image: '/assets/adventures/07.webp',
     motif:
@@ -318,7 +318,7 @@ export const adventures: ReadonlyArray<AdventureSlide> = [
     tone: 'night',
     stamp: '3:4 · SESSION',
     title: 'After-hours band jam',
-    caption: 'Late-night rehearsal session on guitars, keys, and drums.',
+    caption: 'Late-night jam session — guitars, keys, and drums.',
     location: 'Studio · Music',
     image: '/assets/adventures/08.webp',
     motif:
@@ -332,7 +332,7 @@ export const adventures: ReadonlyArray<AdventureSlide> = [
     tone: 'coast',
     stamp: '3:4 · WATERFRONT',
     title: 'Lakeside dome',
-    caption: 'Afternoon light beside the turquoise dome and waterfront promenade.',
+    caption: 'Afternoon walk by the waterfront in Kota Kinabalu.',
     location: 'Kota Kinabalu · Malaysia',
     image: '/assets/adventures/09.webp',
     motif:
@@ -346,7 +346,7 @@ export const adventures: ReadonlyArray<AdventureSlide> = [
     tone: 'coast',
     stamp: '3:4 · SHORELINE',
     title: 'Clear bay shoreline',
-    caption: 'Calm turquoise cove, white coral sand, and boats anchored offshore.',
+    caption: 'Island hopping off the Sabah coast.',
     location: 'Island · Malaysia',
     image: '/assets/adventures/10.webp',
     motif:
@@ -360,7 +360,7 @@ export const adventures: ReadonlyArray<AdventureSlide> = [
     tone: 'bench',
     stamp: '3:4 · FALLS',
     title: 'Behind the falls',
-    caption: 'Tucked under the rock ledge right behind the cascading waterfall.',
+    caption: 'Under the rock ledge behind the waterfall.',
     location: 'Falls · Outdoor',
     image: '/assets/adventures/11.webp',
     motif:
@@ -374,7 +374,7 @@ export const adventures: ReadonlyArray<AdventureSlide> = [
     tone: 'bench',
     stamp: '3:4 · SANCTUARY',
     title: 'Elephant pavilion stop',
-    caption: 'Morning visit under the carved wooden eaves at the elephant pavilion.',
+    caption: 'Quick stop in Chiang Mai.',
     location: 'Thailand · Travel',
     image: '/assets/adventures/12.webp',
     motif:
@@ -388,7 +388,7 @@ export const adventures: ReadonlyArray<AdventureSlide> = [
     tone: 'night',
     stamp: '3:4 · COURTYARD',
     title: 'Golden temple spires',
-    caption: 'Bright afternoon sunlight across the golden spires and temple courtyard.',
+    caption: 'Temple courtyard in Thailand.',
     location: 'Thailand · Travel',
     image: '/assets/adventures/13.webp',
     motif:
@@ -402,7 +402,7 @@ export const adventures: ReadonlyArray<AdventureSlide> = [
     tone: 'coast',
     stamp: '3:4 · LAKESIDE',
     title: 'Sun Moon Lake boardwalk',
-    caption: 'Crisp blue skies and mountain reflections along the lakeside promenade.',
+    caption: 'Lakeside walk at Sun Moon Lake.',
     location: 'Sun Moon Lake · Taiwan',
     image: '/assets/adventures/14.webp',
     motif:
