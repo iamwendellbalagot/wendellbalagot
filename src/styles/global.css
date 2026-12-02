@@ -906,20 +906,19 @@ main:focus {
   aspect-ratio: 4 / 4.7;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  background:
-    radial-gradient(120% 85% at 52% 24%, #f4f0e8 0%, #e5dfd3 58%, #d7d0c2 100%);
+  background: linear-gradient(165deg, #ebe8e1 0%, #dedad0 60%, #d3cec2 100%);
   box-shadow:
     inset 0 0 0 1px rgba(18, 19, 22, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -18px 32px rgba(18, 19, 22, 0.06),
     var(--shadow-md);
 }
 
 :root[data-theme='dark'] .portrait-stage {
-  background:
-    radial-gradient(120% 85% at 52% 24%, #2b303c 0%, #1c1f28 58%, #13151c 100%);
+  background: linear-gradient(165deg, #252422 0%, #1b1b1d 55%, #131316 100%);
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    inset 0 -24px 36px rgba(0, 0, 0, 0.35),
     var(--shadow-md);
 }
 
@@ -927,48 +926,33 @@ main:focus {
   content: '';
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(rgba(18, 19, 22, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(18, 19, 22, 0.04) 1px, transparent 1px);
-  background-size: 24px 24px;
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 0%, transparent 100%);
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 0%, transparent 100%);
+  background-image: radial-gradient(rgba(18, 19, 22, 0.045) 1px, transparent 1px);
+  background-size: 3px 3px;
+  opacity: 0.35;
   pointer-events: none;
 }
 
 :root[data-theme='dark'] .portrait-stage::before {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  opacity: 0.28;
 }
 
 .portrait-stage::after {
   content: '';
   position: absolute;
   inset: auto 0 0 0;
-  height: 28%;
-  background: linear-gradient(to top, rgba(208, 200, 186, 0.55) 0%, transparent 100%);
+  height: 24%;
+  z-index: 2;
+  background: linear-gradient(to top, rgba(211, 206, 194, 0.55) 0%, transparent 100%);
   pointer-events: none;
 }
 
 :root[data-theme='dark'] .portrait-stage::after {
-  background: linear-gradient(to top, rgba(14, 15, 20, 0.72) 0%, transparent 100%);
+  background: linear-gradient(to top, rgba(16, 16, 19, 0.72) 0%, transparent 100%);
 }
 
 .portrait-halo {
-  position: absolute;
-  top: 12%;
-  left: 50%;
-  width: 150px;
-  height: 150px;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.68) 0%, transparent 72%);
-  pointer-events: none;
-}
-
-:root[data-theme='dark'] .portrait-halo {
-  background: radial-gradient(circle, rgba(122, 167, 255, 0.16) 0%, transparent 72%);
+  display: none;
 }
 
 .portrait-stage img {
@@ -980,13 +964,17 @@ main:focus {
   object-fit: cover;
   object-position: center top;
   transform: scale(1.03) translateY(6px);
-  filter: contrast(1.03) saturate(0.96);
+  filter: contrast(1.02) saturate(0.92);
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+}
+
+:root[data-theme='dark'] .portrait-stage img {
+  filter: contrast(1.02) saturate(0.88) brightness(0.94);
 }
 
 .portrait-studio:hover .portrait-stage img {
   transform: scale(1.06) translateY(4px);
-  filter: contrast(1.05) saturate(1.02);
+  filter: contrast(1.04) saturate(0.96);
 }
 
 .portrait-studio figcaption {
@@ -2106,6 +2094,11 @@ main:focus {
 .about-dossier-media .portrait-stage {
   aspect-ratio: 4 / 4.7;
   border-radius: 12px;
+}
+
+.about-dossier-media .portrait-stage img {
+  object-position: center;
+  transform: none;
 }
 
 .about-media-meta {
