@@ -3,7 +3,7 @@ import Icon from './Icon.astro';
 import { identity, navigation, type PageSlug } from '../data/site';
 
 interface Props {
-  current: PageSlug;
+  current: PageSlug | 'resume';
 }
 
 const { current } = Astro.props;
@@ -11,7 +11,9 @@ const { current } = Astro.props;
 
 <header class="mobile-bar">
   <a href="/" class="mobile-brand" aria-label="Wendell Balagot, home">
-    <span class="sidebar-brand-mark" aria-hidden="true">WB</span>
+    <span class="sidebar-brand-mark" aria-hidden="true">
+      <img src="/assets/profile.webp" alt="" width="24" height="24" decoding="async" />
+    </span>
     <span class="mobile-brand-text">Wendell Balagot</span>
   </a>
   <div class="mobile-actions">
@@ -61,7 +63,9 @@ const { current } = Astro.props;
   <div class="sidebar-panel">
     <div class="sidebar-top">
       <a href="/" class="sidebar-brand" aria-label="Wendell Balagot, home">
-        <span class="sidebar-brand-mark" aria-hidden="true">WB</span>
+        <span class="sidebar-brand-mark" aria-hidden="true">
+          <img src="/assets/profile.webp" alt="" width="28" height="28" decoding="async" />
+        </span>
         <span class="sidebar-brand-name">Wendell Balagot</span>
       </a>
       <button
@@ -130,7 +134,7 @@ const { current } = Astro.props;
           <Icon name="arrow" class="nav-ext" />
         </a>
         <a
-          href="/2025_CV.pdf"
+          href={identity.resumePdf}
           class="nav-link"
           target="_blank"
           rel="noopener noreferrer"

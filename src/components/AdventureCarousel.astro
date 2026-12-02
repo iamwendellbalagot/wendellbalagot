@@ -9,17 +9,21 @@ const total = String(adventures.length).padStart(2, '0');
 <section
   class="adventure-roll"
   aria-roledescription="carousel"
-  aria-label="Adventures photo carousel"
+  aria-label="Adventures portrait field roll"
   data-adventure-carousel
 >
   <div class="roll-bar">
     <div class="roll-bar-id">
       <span class="status-dot" aria-hidden="true"></span>
-      <span>FIELD ROLL // ADVENTURES</span>
+      <span class="roll-bar-title">FIELD ROLL</span>
+      <span class="roll-bar-tag" data-roll-tag>{initial?.tag ?? ''}</span>
     </div>
 
     <div class="roll-controls">
-      <span class="roll-counter" aria-live="polite">
+      <div class="roll-progress-wrap" aria-hidden="true">
+        <span class="roll-progress-fill" data-roll-progress style={`width: ${100 / adventures.length}%`}></span>
+      </div>
+      <span class="roll-counter" aria-live="off">
         <span data-roll-current>01</span>
         <span class="roll-counter-sep">/</span>
         <span>{total}</span>
@@ -29,7 +33,7 @@ const total = String(adventures.length).padStart(2, '0');
           type="button"
           class="roll-nav-btn"
           data-roll-prev
-          aria-label="Previous frame"
+          aria-label="Previous adventure frame"
         >
           <Icon name="chevronLeft" />
         </button>
@@ -37,7 +41,7 @@ const total = String(adventures.length).padStart(2, '0');
           type="button"
           class="roll-nav-btn"
           data-roll-next
-          aria-label="Next frame"
+          aria-label="Next adventure frame"
         >
           <Icon name="chevronRight" />
         </button>
@@ -45,52 +49,81 @@ const total = String(adventures.length).padStart(2, '0');
     </div>
   </div>
 
-  <div class="roll-viewport" tabindex="0">
-    <div class="roll-track" data-roll-track>
+  <div class="roll-stage">
+    <div class="roll-sprockets roll-sprockets-top" aria-hidden="true"></div>
+
+    <div
+      class="roll-track"
+      tabindex="0"
+      role="group"
+      aria-label="Portrait adventure slides"
+      data-roll-track
+    >
       {
         adventures.map((slide, index) => (
           <div
-            class="roll-slide"
+            class:list={['roll-slide', { 'is-active': index === 0 }]}
             role="group"
             aria-roledescription="slide"
             aria-label={`${index + 1} of ${adventures.length}: ${slide.title}`}
             data-slide-index={index}
+            data-slide-tag={slide.tag}
             data-slide-title={slide.title}
             data-slide-caption={slide.caption}
             data-slide-location={slide.location}
+            data-marker-name={`Frame ${slide.frame}: ${slide.title}`}
           >
-            {slide.image ? (
-              <img src={slide.image} alt={slide.title} loading="lazy" />
-            ) : (
-              <div class="roll-placeholder" aria-hidden="true">
-                <div class="vf-brackets">
-                  <span />
-                  <span />
-                  <span />
-                  <span />
-                </div>
-                <div class="vf-reticle" />
-                <div class="vf-top-meta">
-                  <span>{slide.tag}</span>
-                  <span>35MM // {slide.frame}A</span>
-                </div>
-                <svg class="vf-motif" viewBox="0 0 384 180" role="presentation">
-                  <path d={slide.motif} />
-                </svg>
-                <div class="vf-bottom-meta">
-                  <span class="vf-slot-pill">
-                    <Icon name="camera" />
-                    <span>PHOTO SLOT {slide.frame} · READY FOR ADVENTURES</span>
-                  </span>
-                  <span class="vf-ratio">16:10</span>
-                </div>
+            <article class="roll-card" data-tone={slide.tone}>
+              <header class="roll-card-head">
+                <span class="roll-card-frame">NO. {slide.frame}</span>
+                <span class="roll-card-stamp">{slide.stamp}</span>
+              </header>
+
+              <div class="roll-card-media">
+                {slide.image ? (
+                  <img
+                    class="roll-photo"
+                    src={slide.image}
+                    alt={slide.title}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <div class="roll-specimen" aria-hidden="true">
+                    <div class="specimen-glow" />
+                    <div class="specimen-grid" />
+                    <div class="specimen-brackets">
+                      <span />
+                      <span />
+                      <span />
+                      <span />
+                    </div>
+                    <div class="specimen-ring" />
+                    <svg class="specimen-art" viewBox="0 0 240 320" role="presentation">
+                      <path class="specimen-detail" d={slide.detail} />
+                      <path class="specimen-motif" d={slide.motif} />
+                    </svg>
+                  </div>
+                )}
               </div>
-            )}
+
+              <footer class="roll-card-overlay">
+                <div class="roll-card-overlay-meta">
+                  <span class="roll-card-loc">{slide.location}</span>
+                  {!slide.image && <span class="roll-card-ratio">3:4 SLOT</span>}
+                </div>
+                <strong class="roll-card-title">{slide.title}</strong>
+              </footer>
+            </article>
           </div>
         ))
       }
     </div>
+
+    <div class="roll-sprockets roll-sprockets-bottom" aria-hidden="true"></div>
   </div>
+
+  <p class="sr-only" role="status" aria-live="polite" data-roll-status></p>
 
   <div class="roll-footer">
     <div class="roll-meta">
@@ -101,118 +134,418 @@ const total = String(adventures.length).padStart(2, '0');
       <p data-roll-caption>{initial?.caption ?? ''}</p>
     </div>
 
-    <div class="roll-thumbs" role="tablist" aria-label="Choose adventure frame">
+    <nav class="roll-thumbs" aria-label="Choose adventure frame">
       {
         adventures.map((slide, index) => (
           <button
             type="button"
             class:list={['roll-thumb', { 'is-active': index === 0 }]}
-            role="tab"
-            aria-selected={index === 0 ? 'true' : 'false'}
-            aria-label={`View frame ${slide.frame}: ${slide.title}`}
+            aria-current={index === 0 ? 'true' : undefined}
+            aria-label={`Go to frame ${slide.frame}: ${slide.title}`}
             data-roll-jump={index}
           >
-            <svg viewBox="0 0 384 180" aria-hidden="true">
-              <path d={slide.motif} />
-            </svg>
-            <span>{slide.frame}</span>
+            <span class="roll-thumb-preview" data-tone={slide.tone} aria-hidden="true">
+              {slide.image ? (
+                <img src={slide.image} alt="" loading="lazy" decoding="async" />
+              ) : (
+                <svg viewBox="0 0 240 320">
+                  <path d={slide.motif} />
+                </svg>
+              )}
+            </span>
+            <span class="roll-thumb-num">{slide.frame}</span>
           </button>
         ))
       }
-    </div>
+    </nav>
   </div>
 </section>
 
 <script>
   document.querySelectorAll<HTMLElement>('[data-adventure-carousel]').forEach((carousel) => {
     const track = carousel.querySelector<HTMLElement>('[data-roll-track]');
-    const viewport = carousel.querySelector<HTMLElement>('.roll-viewport');
     const slides = Array.from(carousel.querySelectorAll<HTMLElement>('[data-slide-index]'));
     const thumbs = Array.from(carousel.querySelectorAll<HTMLButtonElement>('[data-roll-jump]'));
     const prevBtn = carousel.querySelector<HTMLButtonElement>('[data-roll-prev]');
     const nextBtn = carousel.querySelector<HTMLButtonElement>('[data-roll-next]');
     const currentEl = carousel.querySelector<HTMLElement>('[data-roll-current]');
+    const tagEl = carousel.querySelector<HTMLElement>('[data-roll-tag]');
     const titleEl = carousel.querySelector<HTMLElement>('[data-roll-title]');
     const captionEl = carousel.querySelector<HTMLElement>('[data-roll-caption]');
     const locationEl = carousel.querySelector<HTMLElement>('[data-roll-location]');
+    const progressEl = carousel.querySelector<HTMLElement>('[data-roll-progress]');
+    const statusEl = carousel.querySelector<HTMLElement>('[data-roll-status]');
 
     if (!track || slides.length === 0) return;
 
+    const total = slides.length;
+    const canLoop = total >= 3;
+
+    if (!CSS.supports('order: sibling-count()')) {
+      track.style.setProperty('--children-count', String(total));
+    }
+
     let activeIndex = 0;
+    let lastAnnouncedIndex = 0;
     let pendingTarget: number | null = null;
+    let isMarkerTrip = false;
+    let queuedDelta = 0;
+    let scrollRequestLeft = 0;
+    let rafId = 0;
+    let fallbackScrollTimer: number | undefined;
+    let restoreOverflowTimer = 0;
+
+    const supportsScrollEnd = 'onscrollend' in window;
     const prefersReduced = () =>
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const getCenterDelta = (el: HTMLElement) =>
+      el.offsetLeft + el.offsetWidth / 2 - (track.scrollLeft + track.clientWidth / 2);
+
+    const getCenteredDomIndex = () => {
+      let bestIndex = 0;
+      let bestDist = Infinity;
+      slides.forEach((slide, i) => {
+        const dist = Math.abs(getCenterDelta(slide));
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIndex = i;
+        }
+      });
+      return bestIndex;
+    };
+
+    const getVisualSlides = () =>
+      [...slides].sort((a, b) => a.offsetLeft - b.offsetLeft);
 
     const setActiveUI = (index: number) => {
       const slide = slides[index];
       if (!slide) return;
       activeIndex = index;
+
       if (currentEl) currentEl.textContent = String(index + 1).padStart(2, '0');
+      if (tagEl) tagEl.textContent = slide.dataset.slideTag || '';
       if (titleEl) titleEl.textContent = slide.dataset.slideTitle || '';
       if (captionEl) captionEl.textContent = slide.dataset.slideCaption || '';
       if (locationEl) locationEl.textContent = slide.dataset.slideLocation || '';
+      if (progressEl) {
+        progressEl.style.width = `${((index + 1) / total) * 100}%`;
+      }
+
+      slides.forEach((s, i) => {
+        s.classList.toggle('is-active', i === index);
+      });
 
       thumbs.forEach((thumb, i) => {
         const isCurrent = i === index;
         thumb.classList.toggle('is-active', isCurrent);
-        thumb.setAttribute('aria-selected', String(isCurrent));
-      });
-    };
-
-    const goTo = (index: number) => {
-      const wrapped = (index + slides.length) % slides.length;
-      const targetLeft = wrapped * track.clientWidth;
-      pendingTarget = prefersReduced() ? null : wrapped;
-      setActiveUI(wrapped);
-      track.scrollTo({
-        left: targetLeft,
-        behavior: prefersReduced() ? 'auto' : 'smooth',
-      });
-    };
-
-    const syncFromScroll = () => {
-      const w = track.clientWidth;
-      if (!w) return;
-      const nearest = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / w)));
-      if (pendingTarget !== null) {
-        if (Math.abs(track.scrollLeft - pendingTarget * w) <= 4) {
-          pendingTarget = null;
-          setActiveUI(nearest);
+        if (isCurrent) {
+          thumb.setAttribute('aria-current', 'true');
+        } else {
+          thumb.removeAttribute('aria-current');
         }
+      });
+    };
+
+    const instantScrollBy = (delta: number) => {
+      if (Math.abs(delta) < 0.5) return;
+      const prevBehavior = track.style.scrollBehavior;
+      track.style.scrollBehavior = 'auto';
+      track.scrollBy({ left: delta, behavior: 'instant' as ScrollBehavior });
+      track.style.scrollBehavior = prevBehavior;
+    };
+
+    const applyOrderAndCompensate = (
+      nextCurrent: number | null,
+      anchorIndex: number,
+      skipOverflowLock = false,
+    ) => {
+      if (!canLoop) return;
+      const anchor = slides[anchorIndex];
+      if (!anchor) return;
+
+      const beforeLeft = anchor.offsetLeft;
+      const prevSnap = track.style.scrollSnapType;
+      const prevBehavior = track.style.scrollBehavior;
+      track.style.scrollSnapType = 'none';
+      track.style.scrollBehavior = 'auto';
+
+      if (!skipOverflowLock) {
+        window.cancelAnimationFrame(restoreOverflowTimer);
+        track.style.overflowX = 'hidden';
+      }
+
+      if (nextCurrent === null) {
+        track.style.removeProperty('--current');
+      } else {
+        track.style.setProperty('--current', String(nextCurrent));
+      }
+
+      const diff = anchor.offsetLeft - beforeLeft;
+      if (diff !== 0) {
+        track.scrollBy({ left: diff, behavior: 'instant' as ScrollBehavior });
+      }
+
+      track.style.scrollSnapType = prevSnap;
+      track.style.scrollBehavior = prevBehavior;
+
+      if (!skipOverflowLock) {
+        restoreOverflowTimer = window.requestAnimationFrame(() => {
+          restoreOverflowTimer = window.requestAnimationFrame(() => {
+            track.style.overflowX = '';
+          });
+        });
+      }
+    };
+
+    const centerAnchorInstantly = (index: number) => {
+      const target = slides[index];
+      if (!target) return;
+      const delta = getCenterDelta(target);
+      if (Math.abs(delta) < 1) return;
+      const prevSnap = track.style.scrollSnapType;
+      track.style.scrollSnapType = 'none';
+      instantScrollBy(delta);
+      track.style.scrollSnapType = prevSnap;
+    };
+
+    const announceIfChanged = (index: number) => {
+      if (index === lastAnnouncedIndex || !statusEl) return;
+      lastAnnouncedIndex = index;
+      const title = slides[index]?.dataset.slideTitle || '';
+      statusEl.textContent = `Slide ${index + 1} of ${total}: ${title}`;
+    };
+
+    const scrollToElement = (target: HTMLElement, targetIndex: number) => {
+      pendingTarget = targetIndex;
+      scrollRequestLeft = track.scrollLeft;
+      setActiveUI(targetIndex);
+
+      const delta = getCenterDelta(target);
+      const reduced = prefersReduced();
+      track.scrollBy({
+        left: delta,
+        behavior: reduced ? 'auto' : 'smooth',
+      });
+
+      if (reduced || Math.abs(delta) < 1.5) {
+        window.requestAnimationFrame(() => finalizeSettle());
+      }
+    };
+
+    const stepBy = (delta: number) => {
+      if (isMarkerTrip) {
+        queuedDelta += delta;
         return;
       }
-      if (nearest !== activeIndex) {
-        setActiveUI(nearest);
+      const baseIndex = pendingTarget ?? activeIndex;
+      const baseEl = slides[baseIndex];
+      if (!baseEl) return;
+      const visual = getVisualSlides();
+      const visualPos = visual.indexOf(baseEl);
+      if (visualPos === -1) return;
+
+      const nextPos = (visualPos + delta + visual.length) % visual.length;
+      const targetEl = visual[nextPos];
+      if (!targetEl) return;
+      const targetIndex = Number(targetEl.dataset.slideIndex ?? 0);
+      scrollToElement(targetEl, targetIndex);
+    };
+
+    const goToMarker = (targetIndex: number) => {
+      const targetEl = slides[targetIndex];
+      if (!targetEl) return;
+      if (targetIndex === activeIndex && pendingTarget === null) {
+        scrollToElement(targetEl, targetIndex);
+        return;
+      }
+      queuedDelta = 0;
+      if (canLoop) {
+        isMarkerTrip = true;
+        applyOrderAndCompensate(null, activeIndex, true);
+      }
+      scrollToElement(targetEl, targetIndex);
+    };
+
+    const finalizeSettle = () => {
+      const pendingSlide = pendingTarget !== null ? slides[pendingTarget] : undefined;
+      if (
+        pendingSlide &&
+        Math.abs(track.scrollLeft - scrollRequestLeft) < 2 &&
+        Math.abs(getCenterDelta(pendingSlide)) > 6
+      ) {
+        return;
+      }
+
+      const settledIndex = getCenteredDomIndex();
+      pendingTarget = null;
+      const hadMarkerTrip = isMarkerTrip;
+      isMarkerTrip = false;
+
+      if (canLoop) {
+        const shouldSkipLock = queuedDelta !== 0 || hadMarkerTrip;
+        applyOrderAndCompensate(settledIndex, settledIndex, shouldSkipLock);
+      }
+
+      if (settledIndex !== activeIndex) {
+        setActiveUI(settledIndex);
+      }
+      announceIfChanged(settledIndex);
+
+      if (queuedDelta !== 0) {
+        const delta = queuedDelta;
+        queuedDelta = 0;
+        stepBy(delta);
       }
     };
 
-    let scrollTimer: number | undefined;
-    track.addEventListener('scroll', () => {
-      window.clearTimeout(scrollTimer);
-      scrollTimer = window.setTimeout(syncFromScroll, 80);
-    }, { passive: true });
-    track.addEventListener('scrollend', () => {
-      pendingTarget = null;
-      syncFromScroll();
-    });
+    // Initial mount: park last slide early for seamless left peek, and center frame 01.
+    if (canLoop) {
+      track.style.setProperty('--current', '0');
+    }
+    centerAnchorInstantly(0);
+    setActiveUI(0);
 
-    prevBtn?.addEventListener('click', () => goTo(activeIndex - 1));
-    nextBtn?.addEventListener('click', () => goTo(activeIndex + 1));
+    // Optional fallback for browsers without native CSS scroll-driven view() timeline
+    const supportsViewTimeline = CSS.supports(
+      '(animation-timeline: view()) and (animation-range: entry)',
+    );
+    const cardAnimations = new Map<HTMLElement, Animation>();
+
+    const updateFallbackDepth = () => {
+      if (supportsViewTimeline || prefersReduced()) return;
+      const trackRect = track.getBoundingClientRect();
+      if (!trackRect.width) return;
+
+      slides.forEach((slide) => {
+        const card = slide.querySelector<HTMLElement>('.roll-card');
+        if (!card) return;
+        let anim = cardAnimations.get(card);
+        if (!anim) {
+          anim = card.animate(
+            [
+              {
+                transform: 'perspective(1000px) translateY(12px) scale(0.84) rotateY(14deg)',
+                opacity: 0.64,
+                offset: 0,
+              },
+              {
+                transform: 'perspective(1000px) translateY(12px) scale(0.84) rotateY(14deg)',
+                opacity: 0.64,
+                offset: 0.16,
+              },
+              {
+                transform: 'perspective(1000px) translateY(0px) scale(1) rotateY(0deg)',
+                opacity: 1,
+                offset: 0.5,
+              },
+              {
+                transform: 'perspective(1000px) translateY(12px) scale(0.84) rotateY(-14deg)',
+                opacity: 0.64,
+                offset: 0.84,
+              },
+              {
+                transform: 'perspective(1000px) translateY(12px) scale(0.84) rotateY(-14deg)',
+                opacity: 0.64,
+                offset: 1,
+              },
+            ],
+            { duration: 1000, fill: 'both', easing: 'linear' },
+          );
+          anim.pause();
+          cardAnimations.set(card, anim);
+        }
+
+        const slideRect = slide.getBoundingClientRect();
+        const totalTravel = trackRect.width + slideRect.width;
+        const progress = Math.max(
+          0,
+          Math.min(1, (trackRect.right - slideRect.left) / totalTravel),
+        );
+        anim.currentTime = progress * 1000;
+      });
+    };
+
+    updateFallbackDepth();
+
+    const onScrollFrame = () => {
+      rafId = 0;
+      updateFallbackDepth();
+      if (pendingTarget === null) {
+        const nearest = getCenteredDomIndex();
+        if (nearest !== activeIndex) {
+          setActiveUI(nearest);
+        }
+      }
+    };
+
+    track.addEventListener(
+      'scroll',
+      () => {
+        if (!rafId) {
+          rafId = window.requestAnimationFrame(onScrollFrame);
+        }
+        if (!supportsScrollEnd) {
+          window.clearTimeout(fallbackScrollTimer);
+          fallbackScrollTimer = window.setTimeout(finalizeSettle, 110);
+        }
+      },
+      { passive: true },
+    );
+
+    if (supportsScrollEnd) {
+      track.addEventListener('scrollend', finalizeSettle);
+    }
+
+    if ('ResizeObserver' in window) {
+      let lastWidth = Math.round(track.clientWidth);
+      const ro = new ResizeObserver(() => {
+        const nextWidth = Math.round(track.clientWidth);
+        if (nextWidth === lastWidth) return;
+        lastWidth = nextWidth;
+        if (pendingTarget === null) {
+          centerAnchorInstantly(activeIndex);
+        }
+        updateFallbackDepth();
+      });
+      ro.observe(track);
+    }
+
+    prevBtn?.addEventListener('click', () => stepBy(-1));
+    nextBtn?.addEventListener('click', () => stepBy(1));
 
     thumbs.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const targetIndex = Number(btn.dataset.rollJump || 0);
-        goTo(targetIndex);
+        const targetIndex = Number(btn.dataset.rollJump ?? 0);
+        goToMarker(targetIndex);
       });
     });
 
-    viewport?.addEventListener('keydown', (e) => {
+    // Clicking a peeking side slide centers that physical slide
+    slides.forEach((slide) => {
+      slide.addEventListener('click', (event) => {
+        if ((event.target as HTMLElement | null)?.closest('a, button')) return;
+        const index = Number(slide.dataset.slideIndex ?? 0);
+        if (index !== activeIndex || Math.abs(getCenterDelta(slide)) > 8) {
+          scrollToElement(slide, index);
+        }
+      });
+    });
+
+    track.addEventListener('keydown', (e) => {
+      if ((e.target as HTMLElement | null)?.closest('a, button, input, textarea')) return;
       if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        goTo(activeIndex - 1);
+        stepBy(-1);
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
-        goTo(activeIndex + 1);
+        stepBy(1);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        goToMarker(0);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        goToMarker(total - 1);
       }
     });
   });

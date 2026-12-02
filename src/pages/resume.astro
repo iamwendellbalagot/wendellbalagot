@@ -1,0 +1,311 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Icon from '../components/Icon.astro';
+import { identity, resumeData } from '../data/site';
+---
+
+<SiteLayout
+  page="resume"
+  description="Oxford-format résumé of John Wendell Balagot — Senior Software Engineer across AI systems, cybersecurity R&D, and distributed cloud infrastructure."
+>
+  <div class="oxford-toolbar" aria-label="Résumé actions">
+    <span class="eyebrow">00 / OXFORD RÉSUMÉ</span>
+    <div class="oxford-actions">
+      <a class="btn-primary" href={identity.resumePdf} download>
+        <Icon name="file" />
+        <span>Download PDF</span>
+      </a>
+      <button type="button" class="btn-secondary" onclick="window.print()">
+        <span>Print</span>
+        <Icon name="arrow" />
+      </button>
+    </div>
+  </div>
+
+  <article class="oxford-sheet" aria-label="Curriculum Vitae">
+    <header class="oxford-header">
+      <h1>{identity.fullName}</h1>
+      <p class="oxford-contact">
+        <span>{identity.location} (UTC+8)</span>
+        <span class="oxford-sep" aria-hidden="true">·</span>
+        <a href={`mailto:${identity.email}`}>{identity.email}</a>
+        <span class="oxford-sep" aria-hidden="true">·</span>
+        <span>{identity.phone}</span>
+      </p>
+      <p class="oxford-links">
+        <a href={identity.github} target="_blank" rel="noopener noreferrer">github.com/iamwendellbalagot</a>
+        <span class="oxford-sep" aria-hidden="true">|</span>
+        <a href={identity.linkedin} target="_blank" rel="noopener noreferrer">linkedin.com/in/iamwendellbalagot</a>
+        <span class="oxford-sep" aria-hidden="true">|</span>
+        <a href={identity.kaggle} target="_blank" rel="noopener noreferrer">kaggle.com/delllectron</a>
+      </p>
+    </header>
+
+    <section class="oxford-section">
+      <h2>Profile</h2>
+      <p class="oxford-profile">{resumeData.summary}</p>
+    </section>
+
+    <section class="oxford-section">
+      <h2>Experience</h2>
+      {
+        resumeData.roles.map((role) => (
+          <div class="oxford-entry">
+            <div class="oxford-entry-head">
+              <div>
+                <strong>{role.company}</strong>
+                <span class="oxford-loc"> — {role.location}</span>
+              </div>
+              <span class="oxford-dates">{role.dates}</span>
+            </div>
+            <div class="oxford-role">{role.title}</div>
+            <ul class="oxford-bullets">
+              {role.bullets.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="oxford-section">
+      <h2>Selected AI &amp; Engineering Projects</h2>
+      <ul class="oxford-bullets">
+        {
+          resumeData.selectedWork.map((item) => (
+            <li>
+              <strong>{item.name}</strong>
+              <span class="oxford-proj-tag"> ({item.tag})</span> — {item.detail}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="oxford-section">
+      <h2>Technical Skills</h2>
+      <div class="oxford-skills">
+        {
+          resumeData.skillGroups.map((group) => (
+            <div class="oxford-skill-row">
+              <strong>{group.label}:</strong> {group.items.join(', ')}
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="oxford-section">
+      <h2>Education &amp; Certifications</h2>
+      <div class="oxford-entry-head">
+        <div>
+          <strong>{resumeData.education.school}</strong>
+          <span> — {resumeData.education.degree} ({resumeData.education.location})</span>
+        </div>
+        <span class="oxford-dates">{resumeData.education.dates}</span>
+      </div>
+      <p class="oxford-certs">
+        <strong>Certifications:</strong>{' '}
+        {resumeData.certifications.map((c, idx) => (
+          <>
+            {idx > 0 && ' · '}
+            {c.name} (<em>{c.issuer}</em>)
+          </>
+        ))}
+      </p>
+    </section>
+  </article>
+</SiteLayout>
+
+<style>
+  .oxford-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .oxford-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .oxford-sheet {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    padding: 2.25rem 2.5rem;
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--ink);
+  }
+
+  .oxford-header {
+    text-align: center;
+    padding-bottom: 0.9rem;
+    margin-bottom: 1.15rem;
+    border-bottom: 1.5px solid var(--ink);
+  }
+
+  .oxford-header h1 {
+    margin: 0;
+    font-size: clamp(1.45rem, 1.2rem + 1vw, 1.85rem);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .oxford-contact,
+  .oxford-links {
+    margin: 0.3rem 0 0;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .oxford-links a,
+  .oxford-contact a {
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+
+  .oxford-links a:hover,
+  .oxford-contact a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .oxford-sep {
+    margin: 0 0.45rem;
+    color: var(--faint);
+  }
+
+  .oxford-section {
+    margin-bottom: 1.15rem;
+  }
+
+  .oxford-section:last-child {
+    margin-bottom: 0;
+  }
+
+  .oxford-section h2 {
+    margin: 0 0 0.55rem;
+    padding-bottom: 0.2rem;
+    border-bottom: 1px solid var(--ink);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--ink);
+  }
+
+  .oxford-profile {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+
+  .oxford-entry {
+    margin-bottom: 1rem;
+  }
+
+  .oxford-entry:last-child {
+    margin-bottom: 0;
+  }
+
+  .oxford-entry-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .oxford-entry-head strong {
+    font-size: 0.98rem;
+    color: var(--ink);
+  }
+
+  .oxford-loc {
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .oxford-dates {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+
+  .oxford-role {
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--ink-2);
+    margin: 0.1rem 0 0.35rem;
+  }
+
+  .oxford-bullets {
+    margin: 0;
+    padding-left: 1.1rem;
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--ink-2);
+    display: grid;
+    gap: 0.28rem;
+  }
+
+  .oxford-proj-tag {
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  .oxford-skills {
+    display: grid;
+    gap: 0.35rem;
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  .oxford-skill-row strong {
+    color: var(--ink);
+  }
+
+  .oxford-certs {
+    margin: 0.4rem 0 0;
+    font-family: var(--sans);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 680px) {
+    .oxford-sheet {
+      padding: 1.35rem 1.2rem;
+    }
+  }
+
+  @media print {
+    .oxford-toolbar {
+      display: none !important;
+    }
+
+    .oxford-sheet {
+      border: none;
+      box-shadow: none;
+      padding: 0;
+    }
+  }
+</style>

@@ -7,7 +7,7 @@ import Icon from '../components/Icon.astro';
 import { identity, navigation, type PageSlug } from '../data/site';
 
 interface Props {
-  page: PageSlug;
+  page: PageSlug | 'resume';
   description?: string;
 }
 
@@ -16,8 +16,31 @@ const {
   description = 'Wendell Balagot. Senior software engineer in Taiwan, working across distributed systems, cloud infrastructure, and AI integration in cybersecurity.',
 } = Astro.props;
 
-const current = navigation.find((item) => item.slug === page)!;
-const title = page === 'home' ? 'Wendell Balagot · Software Engineer' : `Wendell Balagot — ${current.label}`;
+const current = navigation.find((item) => item.slug === page);
+const title =
+  page === 'home'
+    ? 'Wendell Balagot · Senior Software Engineer'
+    : `Wendell Balagot — ${current?.label ?? 'Résumé'}`;
+const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
+const ogImage = Astro.site ? new URL('/assets/portrait.png', Astro.site).toString() : '/assets/portrait.png';
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: identity.fullName,
+  alternateName: identity.name,
+  jobTitle: identity.role,
+  description,
+  email: `mailto:${identity.email}`,
+  worksFor: {
+    '@type': 'Organization',
+    name: 'TrendAI (Trend Micro)',
+  },
+  homeLocation: {
+    '@type': 'Place',
+    name: identity.location,
+  },
+  sameAs: [identity.github, identity.linkedin, identity.kaggle],
+};
 ---
 
 <!doctype html>
@@ -44,12 +67,27 @@ const title = page === 'home' ? 'Wendell Balagot · Software Engineer' : `Wendel
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#faf9f7" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="author" content={identity.fullName} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="description" content={description} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    <meta property="og:site_name" content={identity.name} />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={`${identity.fullName} — ${identity.role}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     <title>{title}</title>
-    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -83,7 +121,7 @@ const title = page === 'home' ? 'Wendell Balagot · Software Engineer' : `Wendel
               <a href={`mailto:${identity.email}`}>
                 Email <Icon name="arrow" />
               </a>
-              <a href="/2025_CV.pdf" download>
+              <a href={identity.resumePdf} download>
                 Résumé <Icon name="arrow" />
               </a>
             </div>

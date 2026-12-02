@@ -3,6 +3,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
 import Timeline from '../components/Timeline.astro';
 import Icon from '../components/Icon.astro';
+import { identity } from '../data/site';
 ---
 
 <SiteLayout
@@ -47,9 +48,13 @@ import Icon from '../components/Icon.astro';
   </section>
 
   <div class="page-end">
-    <p>Looking for a concise one-page overview or want to connect?</p>
+    <p>Looking for a concise one-page Oxford-style overview or want to connect?</p>
     <div class="exp-end-actions">
-      <a class="text-link" href="/2025_CV.pdf" target="_blank" rel="noopener noreferrer">
+      <a class="text-link" href="/resume/">
+        <span>View Résumé</span>
+        <Icon name="arrow" />
+      </a>
+      <a class="text-link" href={identity.resumePdf} target="_blank" rel="noopener noreferrer">
         <span>Résumé (PDF)</span>
         <Icon name="arrow" />
       </a>
